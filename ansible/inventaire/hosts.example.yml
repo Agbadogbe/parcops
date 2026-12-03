@@ -1,0 +1,7 @@
+# Serveur(s) sur lesquels déployer ParcOps.
+# Copier en hosts.yml (ignoré par git) et remplacer l'adresse.
+parcops:
+  hosts:
+    parcops-prod:
+      ansible_host: 203.0.113.10
+      ansible_user: ubuntu

@@ -1,0 +1,9 @@
+---
+# Modèle des secrets. Pour l'utiliser :
+#   cp group_vars/parcops/vault.example.yml group_vars/parcops/vault.yml
+#   (remplacer les valeurs)
+#   ansible-vault encrypt group_vars/parcops/vault.yml
+vault_parcops_postgres_mot_de_passe: "change-moi"
+vault_parcops_jwt_secret: "une-longue-chaine-aleatoire-de-32-caracteres-minimum"
+vault_parcops_admin_mot_de_passe: "change-moi-aussi"
+vault_parcops_inventaire_token: "jeton-inventaire-a-changer"

@@ -1,0 +1,13 @@
+---
+# Prépare un serveur Ubuntu/Debian et y déploie ParcOps.
+#   ansible-playbook playbooks/deploiement.yml --ask-vault-pass
+- name: Déployer ParcOps
+  hosts: parcops
+  become: true
+  roles:
+    - role: commun
+      tags: [commun]
+    - role: docker
+      tags: [docker]
+    - role: parcops
+      tags: [parcops]

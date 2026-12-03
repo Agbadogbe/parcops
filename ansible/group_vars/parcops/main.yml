@@ -1,0 +1,23 @@
+---
+# Code source déployé.
+parcops_depot_url: "https://github.com/VOTRE-COMPTE/parcops.git"
+parcops_version: "main"
+parcops_dossier: /opt/parcops
+
+# Ports publiés sur le serveur.
+parcops_port_web: 80
+parcops_port_api: 8000
+
+parcops_admin_email: "admin@parcops.local"
+parcops_donnees_demo: true
+
+# Secrets : définis dans vault.yml, chiffré avec ansible-vault (voir vault.example.yml).
+parcops_postgres_mot_de_passe: "{{ vault_parcops_postgres_mot_de_passe }}"
+parcops_jwt_secret: "{{ vault_parcops_jwt_secret }}"
+parcops_admin_mot_de_passe: "{{ vault_parcops_admin_mot_de_passe }}"
+parcops_inventaire_token: "{{ vault_parcops_inventaire_token }}"
+
+commun_utilisateur_deploiement: deploy
+commun_ports_ouverts:
+  - 22
+  - "{{ parcops_port_web }}"

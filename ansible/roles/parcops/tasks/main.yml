@@ -1,0 +1,47 @@
+---
+- name: Récupérer le code source de ParcOps
+  ansible.builtin.git:
+    repo: "{{ parcops_depot_url }}"
+    dest: "{{ parcops_dossier }}"
+    version: "{{ parcops_version }}"
+    force: true
+  register: parcops_code
+
+- name: Écrire le fichier .env (secrets issus d'Ansible Vault)
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ parcops_dossier }}/.env"
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  register: parcops_env
+
+- name: Construire et (re)démarrer les conteneurs
+  community.docker.docker_compose_v2:
+    project_src: "{{ parcops_dossier }}"
+    build: "{{ 'always' if (parcops_code.changed or parcops_env.changed) else 'policy' }}"
+    state: present
+    wait: true
+    wait_timeout: "{{ parcops_delai_demarrage }}"
+
+- name: Vérifier que l'API répond
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ parcops_port_api }}/api/sante"
+    return_content: true
+  register: parcops_sante
+  retries: 10
+  delay: 3
+  until: parcops_sante.status == 200
+
+- name: Vérifier que le site répond
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ parcops_port_web }}/"
+  register: parcops_site
+  retries: 10
+  delay: 3
+  until: parcops_site.status == 200
+
+- name: Afficher l'adresse de l'application
+  ansible.builtin.debug:
+    msg: "ParcOps est en ligne : http://{{ ansible_host | default(inventory_hostname) }}:{{ parcops_port_web }}"

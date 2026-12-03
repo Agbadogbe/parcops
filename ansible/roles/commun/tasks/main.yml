@@ -1,0 +1,47 @@
+---
+- name: Installer les paquets de base
+  ansible.builtin.apt:
+    name: "{{ commun_paquets }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Régler le fuseau horaire
+  community.general.timezone:
+    name: "{{ commun_fuseau_horaire }}"
+
+- name: Créer l'utilisateur de déploiement
+  ansible.builtin.user:
+    name: "{{ commun_utilisateur_deploiement }}"
+    shell: /bin/bash
+    groups: sudo
+    append: true
+
+- name: Activer les mises à jour de sécurité automatiques
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    mode: "0644"
+
+- name: Interdire la connexion SSH par mot de passe
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^#?PasswordAuthentication"
+    line: "PasswordAuthentication no"
+    validate: sshd -t -f %s
+  notify: Redémarrer SSH
+
+- name: Ouvrir les ports nécessaires dans le pare-feu
+  community.general.ufw:
+    rule: allow
+    port: "{{ item | string }}"
+    proto: tcp
+  loop: "{{ commun_ports_ouverts }}"
+
+- name: Activer le pare-feu (tout le reste est refusé en entrée)
+  community.general.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming

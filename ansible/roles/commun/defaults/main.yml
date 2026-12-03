@@ -1,0 +1,11 @@
+---
+commun_paquets:
+  - ca-certificates
+  - curl
+  - git
+  - ufw
+  - unattended-upgrades
+commun_utilisateur_deploiement: deploy
+commun_ports_ouverts:
+  - 22
+commun_fuseau_horaire: Europe/Paris

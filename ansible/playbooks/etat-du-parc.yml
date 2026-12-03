@@ -1,0 +1,25 @@
+---
+# Utilise l'inventaire dynamique : interroge chaque serveur déclaré dans ParcOps.
+#   ansible-playbook -i inventaire/parcops.py playbooks/etat-du-parc.yml --limit production
+- name: Relever l'état des serveurs du parc
+  hosts: all
+  gather_facts: true
+  become: false
+  tasks:
+    - name: Lire l'espace disque de la racine
+      ansible.builtin.command: df -h /
+      register: etat_disque
+      changed_when: false
+
+    - name: Afficher un résumé par serveur
+      ansible.builtin.debug:
+        msg:
+          - "{{ inventory_hostname }} ({{ ansible_host }}) · {{ parcops_environnement }}"
+          - "Système déclaré : {{ parcops_systeme }} · détecté : {{ ansible_facts.distribution }} {{ ansible_facts.distribution_version }}"
+          - "Disponibilité : {{ (ansible_facts.uptime_seconds / 86400) | round(1) }} jours"
+          - "{{ etat_disque.stdout_lines | last }}"
+
+    - name: Signaler un système différent de celui déclaré dans ParcOps
+      ansible.builtin.debug:
+        msg: "Écart d'inventaire : ParcOps indique {{ parcops_systeme }}"
+      when: ansible_facts.distribution not in parcops_systeme

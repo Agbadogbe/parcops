@@ -1,0 +1,9 @@
+---
+parcops_depot_url: "https://github.com/VOTRE-COMPTE/parcops.git"
+parcops_version: main
+parcops_dossier: /opt/parcops
+parcops_port_web: 80
+parcops_port_api: 8000
+parcops_admin_email: admin@parcops.local
+parcops_donnees_demo: true
+parcops_delai_demarrage: 120

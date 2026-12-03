@@ -1,0 +1,21 @@
+.env
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.db
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Ansible
+*.retry
+ansible/inventaire/hosts.yml
+ansible/.vault_pass

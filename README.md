@@ -10,6 +10,18 @@ Application de gestion d'un parc de serveurs : on y déclare les serveurs (IP, s
 | Automatisation | Ansible : 3 rôles, Ansible Vault, inventaire dynamique Python, ansible-lint (profil production) | [`ansible/`](ansible) |
 | Livraison | Docker multi-étapes, Nginx, Docker Compose, GitHub Actions | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 
+## Aperçu
+
+![Vue d'ensemble : résumé du parc, serveurs à surveiller et activité](docs/captures/vue-ensemble.png)
+
+| Test SSH de groupe, résultats reçus en direct | Fiche serveur et interfaces réseau (`FormArray`) |
+| --- | --- |
+| ![Liste filtrée pendant un test SSH : un serveur déjà joignable, deux encore en cours](docs/captures/serveurs-test-ssh.png) | ![Formulaire en sections avec deux interfaces réseau](docs/captures/fiche-serveur.png) |
+
+![Inventaire Ansible généré à partir du parc](docs/captures/inventaire-ansible.png)
+
+Les adresses de démonstration sont fictives, donc injoignables ; `parcops-local` pointe vers l'API elle-même pour montrer un test réussi. Les captures se régénèrent avec `npm run captures` (voir [`frontend/scripts/captures.mjs`](frontend/scripts/captures.mjs)).
+
 ## Architecture
 
 ```mermaid

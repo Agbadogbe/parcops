@@ -173,7 +173,8 @@ def test_verification_de_groupe_en_flux(client, lecteur, monkeypatch):
 
     # Les résultats sont enregistrés et journalisés.
     assert client.get("/api/serveurs/2", headers=lecteur).json()["joignable"] is False
-    assert client.get("/api/journal", headers=lecteur).json()[0]["action"] == "vérification SSH de 3 serveur(s)"
+    dernier = client.get("/api/journal", headers=lecteur).json()[0]
+    assert (dernier["cible"], dernier["action"]) == ("3 serveur(s)", "vérification SSH (2 joignable(s))")
 
 
 def test_serveur_ancien_sans_interfaces(client, lecteur, session):

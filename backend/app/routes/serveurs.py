@@ -204,7 +204,7 @@ async def verifier_groupe(
                 },
             )
         with fabrique() as ecriture:
-            journaliser(ecriture, auteur, f"vérification SSH de {len(cibles)} serveur(s)", f"{joignables} joignable(s)")
+            journaliser(ecriture, auteur, f"vérification SSH ({joignables} joignable(s))", f"{len(cibles)} serveur(s)")
             ecriture.commit()
         yield _evenement("fin", {"total": len(cibles), "joignables": joignables})
 

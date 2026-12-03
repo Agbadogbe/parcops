@@ -112,7 +112,7 @@ ansible-vault encrypt group_vars/parcops/vault.yml             # après avoir ch
 ansible-playbook playbooks/deploiement.yml --ask-vault-pass
 ```
 
-Renseigner `parcops_depot_url` dans `group_vars/parcops/main.yml` avec l'URL de ce dépôt. Le playbook est idempotent : relancé sans changement, il ne reconstruit pas les images.
+Le playbook récupère le code depuis `parcops_depot_url` (ce dépôt, dans `group_vars/parcops/main.yml`). Il est idempotent : relancé sans changement, il ne reconstruit pas les images.
 
 ### Piloter le parc avec l'inventaire dynamique
 

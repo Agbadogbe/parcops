@@ -1,5 +1,5 @@
 ---
-parcops_depot_url: "https://github.com/VOTRE-COMPTE/parcops.git"
+parcops_depot_url: "https://github.com/Agbadogbe/parcops.git"
 parcops_version: main
 parcops_dossier: /opt/parcops
 parcops_port_web: 80
